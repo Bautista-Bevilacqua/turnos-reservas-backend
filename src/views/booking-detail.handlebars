@@ -1,0 +1,45 @@
+<p><a href="/bookings">← Volver a las reservas</a></p>
+
+<h1>Reserva de {{booking.clientName}}</h1>
+
+<section class="card">
+  <p><strong>Email:</strong> {{booking.clientEmail}}</p>
+  <p><strong>Fecha:</strong> {{booking.date}}</p>
+  <p><strong>Hora:</strong> {{booking.time}}</p>
+  <p><strong>Estado:</strong> <span class="status {{booking.status}}">{{statusLabel booking.status}}</span></p>
+</section>
+
+<h2>Servicios</h2>
+
+{{#if booking.services.length}}
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Duración</th>
+        <th>Precio</th>
+        <th>Categoría</th>
+        <th>Cantidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each booking.services}}
+        <tr>
+          {{#if service}}
+            <td data-label="Nombre">{{service.name}}</td>
+            <td data-label="Descripción">{{service.description}}</td>
+            <td data-label="Duración">{{service.duration}} min</td>
+            <td data-label="Precio">$ {{service.price}}</td>
+            <td data-label="Categoría">{{service.category}}</td>
+          {{else}}
+            <td colspan="5"><em>Este servicio fue eliminado</em></td>
+          {{/if}}
+          <td data-label="Cantidad">{{quantity}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>Esta reserva no tiene servicios agregados.</p>
+{{/if}}

@@ -29,6 +29,11 @@ export const errorHandler = (err, req, res, next) => {
   // El detalle de un error inesperado queda en la consola, nunca en la respuesta
   if (status >= 500) console.error(err);
 
+  // La API responde siempre en JSON; las vistas muestran una página de error
+  if (!req.originalUrl.startsWith('/api')) {
+    return res.status(status).render('error', { title: `Error ${status}`, status, message, errors: details });
+  }
+
   res.status(status).json({
     status: 'error',
     message,

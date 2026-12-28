@@ -1,0 +1,22 @@
+<h1>Reservas</h1>
+
+{{#each bookings}}
+  <article class="card">
+    <h2><a href="/bookings/{{_id}}">{{clientName}}</a></h2>
+    <p>{{date}} a las {{time}} · <span class="status {{status}}">{{statusLabel status}}</span></p>
+    {{#if services.length}}
+      <ul>
+        {{#each services}}
+          <li>
+            {{#if service}}{{service.name}}{{else}}<em>Servicio eliminado</em>{{/if}}
+            × {{quantity}}
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p>Sin servicios agregados.</p>
+    {{/if}}
+  </article>
+{{else}}
+  <p>Todavía no hay reservas cargadas.</p>
+{{/each}}
