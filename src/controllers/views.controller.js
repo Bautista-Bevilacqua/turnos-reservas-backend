@@ -6,6 +6,11 @@ export const renderServices = async (req, res) => {
   res.render('services', { title: 'Servicios', services });
 };
 
+export const renderRealtimeServices = async (req, res) => {
+  const services = await servicesService.getAllServices();
+  res.render('realtime-services', { title: 'Servicios en vivo', services });
+};
+
 export const renderBookings = async (req, res) => {
   const bookings = await bookingsService.getBookingsWithServices();
   res.render('bookings', { title: 'Reservas', bookings });

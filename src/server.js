@@ -1,9 +1,11 @@
 import { createServer } from 'node:http';
 import { env } from './config/env.config.js';
 import { connectDB } from './config/db.config.js';
+import { initSocket } from './config/socket.config.js';
 import app from './app.js';
 
 const httpServer = createServer(app);
+initSocket(httpServer);
 
 httpServer.on('error', (error) => {
   console.error('No se pudo iniciar el servidor:', error.message);

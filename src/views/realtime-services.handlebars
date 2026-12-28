@@ -1,0 +1,31 @@
+<h1>Servicios en vivo</h1>
+<p>Los cambios hechos por la API aparecen acá sin recargar. Estado: <strong id="connection">conectando…</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Duración</th>
+      <th>Precio</th>
+      <th>Categoría</th>
+      <th>Disponibilidad</th>
+    </tr>
+  </thead>
+  <tbody id="services">
+    {{#each services}}
+      <tr data-id="{{_id}}">
+        <td data-label="Nombre">{{name}}</td>
+        <td data-label="Descripción">{{description}}</td>
+        <td data-label="Duración">{{duration}} min</td>
+        <td data-label="Precio">$ {{price}}</td>
+        <td data-label="Categoría">{{category}}</td>
+        <td data-label="Disponibilidad">{{#if available}}Disponible{{else}}No disponible{{/if}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+<p id="empty" {{#if services.length}}hidden{{/if}}>Todavía no hay servicios cargados.</p>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/socket.js"></script>

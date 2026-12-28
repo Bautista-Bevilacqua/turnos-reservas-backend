@@ -1,3 +1,4 @@
+import { emitEvent } from '../config/socket.config.js';
 import { servicesRepository } from '../repositories/services.repository.js';
 import { notFoundError } from '../utils/app-error.js';
 
@@ -35,9 +36,21 @@ export const servicesService = {
 
   getServiceById: async (id) => ensureFound(await servicesRepository.getById(id), id),
 
-  createService: (data) => servicesRepository.create(data),
+  createService: async (data) => {
+    const service = await servicesRepository.create(data);
+    emitEvent('service:created', service);
+    return service;
+  },
 
-  updateService: async (id, data) => ensureFound(await servicesRepository.update(id, data), id),
+  updateService: async (id, data) => {
+    const service = ensureFound(await servicesRepository.update(id, data), id);
+    emitEvent('service:updated', service);
+    return service;
+  },
 
-  deleteService: async (id) => ensureFound(await servicesRepository.delete(id), id)
+  deleteService: async (id) => {
+    const service = ensureFound(await servicesRepository.delete(id), id);
+    emitEvent('service:deleted', service);
+    return service;
+  }
 };
