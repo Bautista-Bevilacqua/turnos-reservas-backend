@@ -7,7 +7,31 @@ const ensureFound = (service, id) => {
 };
 
 export const servicesService = {
+  // Listado completo, para las vistas
   getAllServices: () => servicesRepository.getAll(),
+
+  // Listado con filtros, orden y paginación, para la API
+  getServices: async ({ category, available, page, limit, sortBy, order }) => {
+    const filter = {};
+    if (category !== undefined) filter.category = category;
+    if (available !== undefined) filter.available = available;
+
+    const [services, total] = await Promise.all([
+      servicesRepository.getPage({ filter, sortBy, order, skip: (page - 1) * limit, limit }),
+      servicesRepository.count(filter)
+    ]);
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+
+    return {
+      services,
+      total,
+      page,
+      limit,
+      totalPages,
+      hasPrevPage: page > 1,
+      hasNextPage: page < totalPages
+    };
+  },
 
   getServiceById: async (id) => ensureFound(await servicesRepository.getById(id), id),
 
